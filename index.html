@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HARROW OAK — Single Malt Whisky</title>
+<meta name="description" content="HARROW OAK 싱글 몰트 위스키 웹·앱 디자인 시안 (색채실습 기말, 202626009 김재민)">
+<style>
+  /* shortcut: 일러스트 시안 이미지를 그대로 보여 주는 정적 버전. 인터랙션 넣을 때 HTML로 다시 짠다 */
+  html, body { margin: 0; background: #0B1117; }
+  main { max-width: 1920px; margin: 0 auto; }
+  img { display: block; width: 100%; height: auto; }
+  /* 휴대폰(QR로 접속)에서는 앱 시안을 가운데 보여 준다 */
+  @media (max-width: 767px) { main { max-width: 480px; } }
+</style>
+</head>
+<body>
+<main>
+  <picture>
+    <source media="(max-width: 767px)" srcset="img/app-cover.jpg" width="720" height="1600">
+    <img src="img/web-cover.jpg" width="1920" height="1080" alt="HARROW OAK 표지. 얼음 위 위스키 잔과 보틀, 제목 Cut from ice., 싱글 몰트 위스키 18년, 셰리 오크, 46%">
+  </picture>
+  <picture>
+    <source media="(max-width: 767px)" srcset="img/app-collection.jpg" width="720" height="1600">
+    <img src="img/web-collection.jpg" width="1920" height="1080" loading="lazy" alt="컬렉션. Three ages of oak. Harrow Oak 12 버번 캐스크, 18 셰리 오크, 25 피트 올드 오크">
+  </picture>
+  <picture>
+    <source media="(max-width: 767px)" srcset="img/app-story.jpg" width="720" height="1600">
+    <img src="img/web-story.jpg" width="1920" height="1080" loading="lazy" alt="스토리. From field to cask. 보리밭, 오크, 숙성고, 잔 네 장면">
+  </picture>
+</main>
+</body>
+</html>
