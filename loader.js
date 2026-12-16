@@ -37,26 +37,6 @@
     addEventListener('keydown', onSkip, { once: true });
   });
 
-  // 시안 비교용: 주소 끝에 ?video 를 붙이면 AI 영상 로딩, 빼면 아래 셰이더 로딩
-  if (new URLSearchParams(location.search).has('video')) {
-    const v = document.createElement('video');
-    v.className = 'ld-video';
-    v.src = `video/${matchMedia('(max-width: 767px)').matches ? 'app' : 'web'}_drain.mp4`;
-    v.muted = true; v.playsInline = true; v.preload = 'auto';
-    el.classList.add('vid'); el.prepend(v);
-    let done = false;
-    const end = () => { if (done) return; done = true; el.classList.add('fade'); setTimeout(finish, 600); };
-    go.then(() => {
-      el.classList.add('draining');
-      v.play().catch(end);
-      setTimeout(end, 9000); // 영상이 멈춰도 9초 뒤엔 넘어간다
-    });
-    v.addEventListener('ended', end);
-    v.addEventListener('error', () => go.then(end));
-    passed.then(() => el.addEventListener('pointerdown', end));
-    return;
-  }
-
   // '애니메이션 줄이기'를 켠 기기: 장면은 보여 주되 출렁임을 거의 없앤다
   const calm = matchMedia('(prefers-reduced-motion: reduce)').matches ? .25 : 1;
   const canvas = el.querySelector('canvas');
