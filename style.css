@@ -112,6 +112,9 @@ html.is-loading body { overflow: hidden; }
           background: linear-gradient(#C98A3A, #8A4515 40%, #3A1607); }
 #loader.gl { background: transparent; }
 #loader canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+#loader.vid { background: var(--night); }
+#loader.fade { opacity: 0; transition: opacity .6s ease; }
+.ld-video { position: absolute; top: 0; left: 0; width: 100%; height: auto; } /* 표지처럼 가로 맞춤·위 정렬 */
 .ld-mark { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); text-align: center; color: var(--cream); white-space: nowrap;
            transition: opacity .6s ease, transform .9s ease; pointer-events: none; }
 .ld-mark svg { display: block; width: 34px; height: 53px; margin: 0 auto 18px; fill: var(--cream); }
