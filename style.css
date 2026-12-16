@@ -88,4 +88,18 @@ img { display: block; }
          transition: opacity .25s, transform .25s; }
 .toast.on { opacity: 1; transform: translate(-50%, 0); }
 @media (max-width: 767px) { .toast { bottom: calc(56px * var(--z, 1) + 16px); font-size: 13px; } }
+/* 로딩: 화면을 채운 위스키가 아래로 빠지며 표지가 드러난다 (loader.js) */
+html.is-loading body { overflow: hidden; }
+#loader { position: fixed; inset: 0; z-index: 100; cursor: pointer;
+          background: linear-gradient(#C98A3A, #8A4515 40%, #3A1607); }
+#loader.gl { background: transparent; }
+#loader canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+.ld-mark { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); text-align: center; color: var(--cream); white-space: nowrap;
+           transition: opacity .6s ease, transform .9s ease; pointer-events: none; }
+.ld-mark svg { display: block; width: 34px; height: 53px; margin: 0 auto 18px; fill: var(--cream); }
+.ld-mark b { display: block; font: 600 26px/1 "Cormorant Garamond", serif; letter-spacing: .18em; margin-right: -.18em; }
+.ld-mark small { display: block; margin-top: 14px; font: 600 10px/1 "Pretendard", sans-serif; letter-spacing: .3em; margin-right: -.3em; opacity: .75; }
+#loader.draining .ld-mark { opacity: 0; transform: translate(-50%, -40%); }
+#loader.slide { transform: translateY(100%); transition: transform 1.2s cubic-bezier(.6, 0, .3, 1); }
+
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } .a-slider { scroll-behavior: auto; } }

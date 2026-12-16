@@ -255,6 +255,18 @@
 </div>
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<!-- 로딩: 누르면 건너뛴다 -->
+<div id="loader" aria-label="HARROW OAK 불러오는 중 — 누르면 건너뜁니다" role="img">
+  <canvas></canvas>
+  <div class="ld-mark">
+    <svg><use href="#acorn"/></svg>
+    <b>HARROW OAK</b>
+    <small>SINGLE MALT WHISKY</small>
+  </div>
+</div>
+<script>document.documentElement.classList.add('is-loading');</script>
 <script src="app.js"></script>
+<script src="loader.js"></script>
 </body>
 </html>
