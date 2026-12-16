@@ -88,7 +88,7 @@
     <span class="t serif r" style="right:992.2px;top:808.1px;font-size:22px;letter-spacing:.01em">Dried fig, toffee</span>
     <span class="t sans w6 smoke" style="left:543.8px;top:858.5px;font-size:11px;letter-spacing:.12em">PRICE</span>
     <span class="t sans w5 r" style="right:992.2px;top:854.7px;font-size:15px">₩ 248,000</span>
-    <button class="btn" data-soon="Harrow Oak 18 상세" style="left:536.9px;top:935.8px;width:256px;height:56px;font-size:13px">VIEW DETAILS&nbsp;&nbsp;→</button>
+    <a class="btn" href="#detail-18" style="left:536.9px;top:935.8px;width:256px;height:56px;font-size:13px">VIEW DETAILS&nbsp;&nbsp;→</a>
 
     <!-- 12 -->
     <img class="photo" src="img/col-12.jpg" alt="캐러멜색 배경 위 Harrow Oak 12 보틀" style="left:976px;top:352px;width:400px;height:520px">
@@ -109,6 +109,10 @@
     <div class="hl" style="left:1408px;top:968px;width:400px"></div>
     <span class="t sans w6 smoke" style="left:1408px;top:981.3px;font-size:11px;letter-spacing:.12em">700ML</span>
     <span class="t sans w5 r" style="right:112px;top:977.7px;font-size:15px">₩ 690,000</span>
+
+    <!-- 12·25 카드 전체를 누르면 상세로 -->
+    <a class="card" href="#detail-12" aria-label="Harrow Oak 12 상세 보기" style="left:976px;top:352px;width:400px;height:648px"></a>
+    <a class="card" href="#detail-25" aria-label="Harrow Oak 25 상세 보기" style="left:1408px;top:352px;width:400px;height:648px"></a>
 
     <p class="t sans w4 o60" style="left:120px;top:1040.6px;font-size:11px">지나친 음주는 건강에 해롭습니다</p>
     <span class="t sans w6 smoke o60 r" style="right:120px;top:1040.9px;font-size:11px;letter-spacing:.12em">02 / 03</span>
@@ -147,6 +151,55 @@
 
     <p class="t sans w4 o60" style="left:120px;top:1041.3px;font-size:11px">지나친 음주는 건강에 해롭습니다</p>
     <span class="t sans w6 smoke o60 r" style="right:120px;top:1041.3px;font-size:11px;letter-spacing:.12em">03 / 03</span>
+  </main>
+
+  <!-- 보틀 상세 (#detail-18 / -12 / -25, 내용은 app.js가 채운다) -->
+  <main class="view v-detail" aria-label="보틀 상세">
+    <a class="t sans w6 underline-link" href="#whisky" style="left:120px;top:151.6px;font-size:13px;letter-spacing:.1em">←&nbsp;&nbsp;ALL WHISKY</a>
+    <img class="photo" data-d-src="img" alt="" style="left:120px;top:200px;width:480px;height:780px">
+
+    <span class="t sans w6 gold" data-d="tag" style="left:696px;top:200px;font-size:13px;letter-spacing:.02em"></span>
+    <span class="t serif" data-d="n" style="left:686px;top:206px;font-size:240px;letter-spacing:-.01em"></span>
+    <h1 class="t serif" data-d="name" style="left:694px;top:470px;font-size:64px;letter-spacing:-.01em"></h1>
+    <div class="dot" data-d-dot style="left:696px;top:563px;width:8px;height:8px"></div>
+    <span class="t sans w6 smoke" data-d="spec" style="left:714px;top:560.3px;font-size:11px;letter-spacing:.12em"></span>
+    <p class="t sans w4 o86" data-d="desc" style="left:696px;top:596px;font-size:17px;--lh:30px;letter-spacing:-.01em"></p>
+
+    <div class="hl" style="left:696px;top:712px;width:560px"></div>
+    <div class="hl" style="left:696px;top:760px;width:560px"></div>
+    <div class="hl" style="left:696px;top:808px;width:560px"></div>
+    <div class="hl" style="left:696px;top:856px;width:560px"></div>
+    <div class="hl" style="left:696px;top:904px;width:560px"></div>
+    <span class="t sans w6 smoke" style="left:696px;top:729.5px;font-size:11px;letter-spacing:.12em">NOSE</span>
+    <span class="t sans w6 smoke" style="left:696px;top:777.5px;font-size:11px;letter-spacing:.12em">PALATE</span>
+    <span class="t sans w6 smoke" style="left:696px;top:825.5px;font-size:11px;letter-spacing:.12em">FINISH</span>
+    <span class="t sans w6 smoke" style="left:696px;top:873.5px;font-size:11px;letter-spacing:.12em">PRICE · 700ML</span>
+    <span class="t serif r" data-d="nose" style="right:664px;top:722px;font-size:22px;letter-spacing:.01em"></span>
+    <span class="t serif r" data-d="palate" style="right:664px;top:770px;font-size:22px;letter-spacing:.01em"></span>
+    <span class="t serif r" data-d="finish" style="right:664px;top:818px;font-size:22px;letter-spacing:.01em"></span>
+    <span class="t sans w5 r" data-d="price" style="right:664px;top:869.7px;font-size:15px"></span>
+    <button class="btn" data-soon="SHOP" style="left:696px;top:924px;width:256px;height:56px;font-size:13px">ADD TO CART&nbsp;&nbsp;→</button>
+
+    <!-- 다른 숙성 두 병 -->
+    <span class="t sans w6 smoke" style="left:1408px;top:203.3px;font-size:11px;letter-spacing:.12em">OTHER AGES</span>
+    <div class="hl" style="left:1408px;top:228px;width:392px"></div>
+    <a class="other" data-other="0" style="top:248px"><img alt=""><b class="t serif"></b><span class="t serif"></span><small class="t sans w6 smoke"></small><i class="t serif">→</i></a>
+    <div class="hl" style="left:1408px;top:428px;width:392px"></div>
+    <a class="other" data-other="1" style="top:448px"><img alt=""><b class="t serif"></b><span class="t serif"></span><small class="t sans w6 smoke"></small><i class="t serif">→</i></a>
+    <div class="hl" style="left:1408px;top:628px;width:392px"></div>
+
+    <!-- 술 색 스케일: 숙성이 길수록 짙어진다 -->
+    <span class="t sans w6 smoke" style="left:1408px;top:713.3px;font-size:11px;letter-spacing:.12em">COLOR BY AGE</span>
+    <div class="scale" style="left:1408px;top:744px">
+      <i data-age="12" style="background:var(--caramel)"></i><i data-age="18" style="background:var(--sherry)"></i><i data-age="25" style="background:var(--oak)"></i>
+    </div>
+    <span class="t serif c" style="left:1408px;width:130.7px;top:772px;font-size:20px">12</span>
+    <span class="t serif c" style="left:1538.7px;width:130.7px;top:772px;font-size:20px">18</span>
+    <span class="t serif c" style="left:1669.3px;width:130.7px;top:772px;font-size:20px">25</span>
+    <p class="t sans w4 o72" style="left:1408px;top:823.5px;font-size:14px;--lh:24px;letter-spacing:-.01em">같은 보리라도 오크통에 오래 둘수록<br>술 색이 금빛에서 마호가니로 짙어집니다.</p>
+
+    <p class="t sans w4 o60" style="left:120px;top:1040.6px;font-size:11px">지나친 음주는 건강에 해롭습니다</p>
+    <span class="t sans w6 smoke o60 r" data-d="count" style="right:120px;top:1040.9px;font-size:11px;letter-spacing:.12em"></span>
   </main>
 </div>
 
@@ -196,7 +249,7 @@
     <div class="hl" style="left:24px;top:624px;width:312px"></div>
     <span class="t sans w6 smoke" style="left:24px;top:634.9px;font-size:10px;letter-spacing:.12em">700ML</span>
     <span class="t sans w5 r" id="b-price" style="right:24px;top:632px;font-size:13px">₩ 248,000</span>
-    <button class="btn" id="b-detail" data-soon="Harrow Oak 18 상세" style="left:24px;top:664px;width:312px;height:48px;font-size:12px">VIEW DETAILS&nbsp;&nbsp;→</button>
+    <a class="btn" id="b-detail" href="#detail-18" style="left:24px;top:664px;width:312px;height:48px;font-size:12px">VIEW DETAILS&nbsp;&nbsp;→</a>
     <p class="t sans w4 o60" style="left:24px;top:724.9px;font-size:10px">지나친 음주는 건강에 해롭습니다</p>
   </main>
 
@@ -235,6 +288,34 @@
     <img class="photo" src="img/story-glass-th.jpg" alt="" style="left:270px;top:662px;width:66px;height:40px">
 
     <p class="t sans w4 o60" style="left:24px;top:724.9px;font-size:10px">지나친 음주는 건강에 해롭습니다</p>
+  </main>
+
+  <!-- 보틀 상세 -->
+  <main class="a-view v-detail" aria-label="보틀 상세">
+    <div class="a-head"></div>
+    <a class="t sans w6" href="#whisky" style="left:24px;top:97.3px;font-size:10px;letter-spacing:.12em">←&nbsp;&nbsp;ALL WHISKY</a>
+    <span class="t sans w6 gold r" data-d="tag" style="right:24px;top:97.3px;font-size:11px;letter-spacing:.02em"></span>
+    <img class="photo" data-d-src="sq" alt="" style="left:0;top:124px;width:360px;height:276px">
+    <span class="t serif" data-d="n" style="left:22px;top:412.3px;font-size:44px"></span>
+    <span class="t serif" data-d="name" style="left:106px;top:415.2px;font-size:20px;letter-spacing:.01em"></span>
+    <div class="dot" data-d-dot style="left:106px;top:444px;width:6px;height:6px"></div>
+    <span class="t sans w6 smoke" data-d="cask" style="left:118px;top:440.9px;font-size:10px;letter-spacing:.12em"></span>
+    <p class="t sans w4 o86" data-d="short" style="left:24px;top:478px;font-size:13px;--lh:21px;letter-spacing:-.01em"></p>
+    <div class="hl" style="left:24px;top:536px;width:312px"></div>
+    <div class="hl" style="left:24px;top:572px;width:312px"></div>
+    <div class="hl" style="left:24px;top:608px;width:312px"></div>
+    <div class="hl" style="left:24px;top:644px;width:312px"></div>
+    <div class="hl" style="left:24px;top:680px;width:312px"></div>
+    <span class="t sans w6 smoke" style="left:24px;top:547.7px;font-size:10px;letter-spacing:.12em">NOSE</span>
+    <span class="t sans w6 smoke" style="left:24px;top:583.7px;font-size:10px;letter-spacing:.12em">PALATE</span>
+    <span class="t sans w6 smoke" style="left:24px;top:619.7px;font-size:10px;letter-spacing:.12em">FINISH</span>
+    <span class="t sans w6 smoke" style="left:24px;top:655.7px;font-size:10px;letter-spacing:.12em">700ML</span>
+    <span class="t serif r" data-d="nose" style="right:24px;top:544.5px;font-size:17px;letter-spacing:.01em"></span>
+    <span class="t serif r" data-d="palate" style="right:24px;top:580.5px;font-size:17px;letter-spacing:.01em"></span>
+    <span class="t serif r" data-d="finish" style="right:24px;top:616.5px;font-size:17px;letter-spacing:.01em"></span>
+    <span class="t sans w5 r" data-d="price" style="right:24px;top:653.8px;font-size:13px"></span>
+    <p class="t sans w4 o60" style="left:24px;top:724.9px;font-size:10px">지나친 음주는 건강에 해롭습니다</p>
+    <a class="t sans w6 r" data-d-next style="right:24px;top:724.9px;font-size:10px;letter-spacing:.12em"></a>
   </main>
 
   <!-- 앱 헤더 원본: 세 화면에 복사해 넣는다 (app.js) -->

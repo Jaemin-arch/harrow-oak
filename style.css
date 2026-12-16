@@ -20,7 +20,7 @@ img { display: block; }
 .view, .a-view { display: none; position: relative; overflow: hidden; }
 .view { height: 1080px; }
 .a-view { height: 800px; }
-[data-view="home"] .v-home, [data-view="whisky"] .v-whisky, [data-view="story"] .v-story { display: block; }
+[data-view="home"] .v-home, [data-view="whisky"] .v-whisky, [data-view="story"] .v-story, [data-view="detail"] .v-detail { display: block; }
 
 /* 글자: 일러스트 글상자 위쪽(y)에 맞춰 놓는다. --r은 글꼴별 글상자 높이/크기 비율 */
 .t { position: absolute; margin: 0; white-space: nowrap; color: var(--cream);
@@ -47,6 +47,18 @@ img { display: block; }
 .shop { position: absolute; left: 1711.5px; top: 35.5px; width: 89px; height: 40px; box-sizing: border-box;
         border: 1px solid var(--gold); color: var(--gold); display: flex; align-items: center; justify-content: center;
         font-family: "Pretendard", sans-serif; font-weight: 600; font-size: 12px; letter-spacing: .1em; transition: background-color .2s, color .2s; }
+
+/* 상세 */
+.card { position: absolute; }
+.other { position: absolute; left: 1408px; width: 392px; height: 160px; }
+.other img { position: absolute; left: 0; top: 0; width: 160px; height: 160px; object-fit: cover; }
+.other b { left: 184px; top: 14px; font-size: 56px; font-weight: 500; letter-spacing: -.01em; }
+.other span { left: 184px; top: 80px; font-size: 22px; letter-spacing: .01em; }
+.other small { left: 184px; top: 116px; font-size: 11px; letter-spacing: .12em; }
+.other i { right: 0; top: 64px; font-size: 24px; font-style: normal; transition: transform .25s, color .2s; }
+.scale { position: absolute; width: 392px; height: 12px; display: flex; }
+.scale i { flex: 1; position: relative; }
+.scale i.on::after { content: ""; position: absolute; left: 0; right: 0; top: -8px; height: 2px; background: var(--gold); }
 
 /* 웹 헤더 */
 .w-head { position: absolute; inset: 0 0 auto 0; height: 100px; z-index: 5; }
@@ -79,6 +91,8 @@ img { display: block; }
   .nav:hover, .underline-link:hover { color: var(--gold); }
   .underline-link:hover::after { background: var(--gold); }
   .a-tab:not([aria-current]):hover { color: var(--cream); }
+  .other:hover i { color: var(--gold); transform: translateX(6px); }
+  .card:hover { outline: 1px solid rgba(216, 178, 106, .5); outline-offset: 8px; }
 }
 
 /* 준비 중 안내 */
