@@ -1,33 +1,260 @@
 <!DOCTYPE html>
-<html lang="ko">
+<html lang="ko" data-view="home">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>HARROW OAK — Single Malt Whisky</title>
-<meta name="description" content="HARROW OAK 싱글 몰트 위스키 웹·앱 디자인 시안 (색채실습 기말, 202626009 김재민)">
-<style>
-  /* shortcut: 일러스트 시안 이미지를 그대로 보여 주는 정적 버전. 인터랙션 넣을 때 HTML로 다시 짠다 */
-  html, body { margin: 0; background: #0B1117; }
-  main { max-width: 1920px; margin: 0 auto; }
-  img { display: block; width: 100%; height: auto; }
-  /* 휴대폰(QR로 접속)에서는 앱 시안을 가운데 보여 준다 */
-  @media (max-width: 767px) { main { max-width: 480px; } }
-</style>
+<meta name="description" content="HARROW OAK 싱글 몰트 위스키 웹·앱 디자인 (색채실습 기말, 202626009 김재민)">
+<meta name="theme-color" content="#0B1117">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Noto+Serif+KR:wght@600&display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
-<main>
-  <picture>
-    <source media="(max-width: 767px)" srcset="img/app-cover.jpg" width="720" height="1600">
-    <img src="img/web-cover.jpg" width="1920" height="1080" alt="HARROW OAK 표지. 얼음 위 위스키 잔과 보틀, 제목 Cut from ice., 싱글 몰트 위스키 18년, 셰리 오크, 46%">
-  </picture>
-  <picture>
-    <source media="(max-width: 767px)" srcset="img/app-collection.jpg" width="720" height="1600">
-    <img src="img/web-collection.jpg" width="1920" height="1080" loading="lazy" alt="컬렉션. Three ages of oak. Harrow Oak 12 버번 캐스크, 18 셰리 오크, 25 피트 올드 오크">
-  </picture>
-  <picture>
-    <source media="(max-width: 767px)" srcset="img/app-story.jpg" width="720" height="1600">
-    <img src="img/web-story.jpg" width="1920" height="1080" loading="lazy" alt="스토리. From field to cask. 보리밭, 오크, 숙성고, 잔 네 장면">
-  </picture>
-</main>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="acorn" viewBox="120 51.5 19 29.5">
+    <path d="M137.04,68.61C137.04,66.43 136.52,64.32 135.57,62.44H133.9L132.24,64.1L130.87,62.73L129.5,64.1L128.13,62.73L126.76,64.1L125.1,62.44H123.43C122.48,64.32 121.96,66.43 121.96,68.61C121.96,69.55 122.05,70.46 122.24,71.36H136.76C136.95,70.46 137.04,69.55 137.04,68.61Z"/>
+    <path d="M136.51,72.38C135.48,76.01 132.97,79.11 129.5,80.86C126.03,79.11 123.52,76.01 122.49,72.38Z"/>
+    <path d="M120,61.76C120.44,58.68 122.34,56.02 125.1,54.6C127.86,53.17 131.14,53.17 133.9,54.6C136.66,56.02 138.56,58.68 139,61.76Z"/>
+    <path d="M125.39,61.76L126.76,63.13L128.13,61.76L129.5,63.13L130.87,61.76L132.24,63.13L133.61,61.76Z"/>
+    <path d="M129.08,53.59L129.46,52.09C129.53,51.82 129.81,51.65 130.08,51.72C130.36,51.78 130.52,52.06 130.46,52.34L130.08,53.84C130.01,54.11 129.73,54.28 129.46,54.21C129.18,54.14 129.02,53.86 129.08,53.59Z"/>
+  </symbol>
+</svg>
+
+<!-- ===================== WEB (1920 × 1080) ===================== -->
+<div id="web">
+  <header class="w-head">
+    <a href="#home" aria-label="HARROW OAK 홈">
+      <svg class="box" style="left:120px;top:51.5px;width:19px;height:29.5px;fill:var(--gold)"><use href="#acorn"/></svg>
+      <span class="t serif w6" style="left:155px;top:55px;font-size:24px;letter-spacing:.18em">HARROW OAK</span>
+    </a>
+    <nav>
+      <a class="t serif nav" data-nav="whisky" href="#whisky" style="left:492.9px;top:58.5px;font-size:20px;letter-spacing:.01em">Whisky</a>
+      <a class="t serif nav" data-nav="story" href="#story" style="left:812px;top:58.5px;font-size:20px;letter-spacing:.01em">Story</a>
+      <button class="t serif nav" data-soon="Journal" style="left:1072px;top:58.5px;font-size:20px;letter-spacing:.01em">Journal</button>
+    </nav>
+    <button class="t sans w6" data-soon="영문 버전" style="right:233.5px;top:49.1px;font-size:12px;letter-spacing:.12em">KR / EN</button>
+    <button class="shop" data-soon="SHOP">SHOP</button>
+  </header>
+
+  <!-- 표지 -->
+  <main class="view v-home" aria-label="표지">
+    <img class="photo" src="img/cover-web.jpg" alt="얼음 위에 놓인 HARROW OAK 18년 보틀과 위스키 잔" style="left:0;top:0;width:1920px;height:1080px">
+    <div class="box" style="inset:0;background:radial-gradient(circle 900px at 300px 400px, rgba(11,17,23,.55), rgba(11,17,23,0) 70%)"></div>
+    <div class="box" style="left:0;top:0;width:1920px;height:160px;background:linear-gradient(rgba(11,17,23,.55), rgba(11,17,23,0))"></div>
+
+    <p class="t sans w6 gold" style="left:122.5px;top:195.7px;font-size:13px;letter-spacing:.02em">싱글 몰트 위스키·18년</p>
+    <h1 class="t serif" style="left:115.4px;top:208.2px;font-size:128px;letter-spacing:-.01em">Cut from ice.</h1>
+    <div class="box" style="left:120px;top:375.3px;width:48px;height:2px;background:var(--gold)"></div>
+    <p class="t sans w4 o86" style="left:120px;top:407.9px;font-size:17px;--lh:30px;letter-spacing:-.01em">2007년에 증류해 셰리 오크통 한 통에서 18년을 보냈습니다.<br>큰 얼음 위에 따르면 말린 무화과 향이 먼저 나고,<br>끝에 스모크가 약하게 남습니다.</p>
+
+    <div class="hl" style="left:545px;top:397.7px;width:400px"></div>
+    <div class="hl" style="left:545px;top:449.7px;width:400px"></div>
+    <div class="hl" style="left:545px;top:501.7px;width:400px"></div>
+    <div class="hl" style="left:545px;top:553.7px;width:400px"></div>
+    <span class="t sans w6 smoke" style="left:545px;top:422.2px;font-size:11px;letter-spacing:.12em">AGE</span>
+    <span class="t sans w6 smoke" style="left:545px;top:474.2px;font-size:11px;letter-spacing:.12em">CASK</span>
+    <span class="t sans w6 smoke" style="left:545px;top:526.2px;font-size:11px;letter-spacing:.12em">ABV</span>
+    <span class="t serif r" style="right:973px;top:411.6px;font-size:26px;letter-spacing:.01em">18 Years</span>
+    <span class="t serif r" style="right:973px;top:463.6px;font-size:26px;letter-spacing:.01em">Sherry Oak</span>
+    <span class="t serif r" style="right:973px;top:515.6px;font-size:26px;letter-spacing:.01em">46%</span>
+
+    <a class="btn" href="#whisky" style="left:120.9px;top:554.7px;width:256px;height:56px;font-size:13px">EXPLORE WHISKY&nbsp;&nbsp;→</a>
+    <a class="t sans w6 underline-link" href="#story" style="left:410.2px;top:574.9px;font-size:13px;letter-spacing:.1em">OUR STORY</a>
+    <p class="t sans w4 o60" style="left:120px;top:649px;font-size:11px">지나친 음주는 건강에 해롭습니다</p>
+  </main>
+
+  <!-- 컬렉션 -->
+  <main class="view v-whisky" aria-label="컬렉션">
+    <p class="t sans w6 gold" style="left:120px;top:151.6px;font-size:13px;letter-spacing:.02em">컬렉션 · 3종</p>
+    <h1 class="t serif" style="left:117px;top:180.2px;font-size:96px;letter-spacing:-.01em">Three ages of oak.</h1>
+    <p class="t sans w4 o86" style="left:1408px;top:207px;font-size:17px;--lh:30px;letter-spacing:-.01em">같은 밭의 보리, 서로 다른 오크통.<br>숙성 연수와 캐스크에 따라 세 가지 색과 맛으로 나뉩니다.<br>색이 깊어질수록 시간도 길어집니다.</p>
+    <div class="hl" style="left:112px;top:320px;width:1696px"></div>
+
+    <!-- 18 (대표) -->
+    <img class="photo" src="img/col-18.jpg" alt="빨간 배경 위 Harrow Oak 18 보틀" style="left:120px;top:357px;width:400px;height:648px">
+    <div class="dot" style="left:544px;top:356px;width:8px;height:8px;background:var(--sherry)"></div>
+    <span class="t sans w6 gold" style="left:562px;top:353.3px;font-size:11px;letter-spacing:.02em">셰리 오크 · 대표 제품</span>
+    <span class="t serif" style="left:536px;top:359.4px;font-size:240px;letter-spacing:-.01em">18</span>
+    <h2 class="t serif" style="left:544px;top:602.2px;font-size:40px">Harrow Oak 18</h2>
+    <span class="t sans w6 smoke" style="left:544px;top:653.3px;font-size:11px;letter-spacing:.12em">SHERRY OAK CASK · 46% ABV · 700ML</span>
+    <p class="t sans w4 o72" style="left:544px;top:691.5px;font-size:14px;--lh:24px;letter-spacing:-.01em">첫 향은 말린 무화과와 토피입니다. 입에서는<br>다크 체리와 오크의 매운맛이 나고,<br>삼킨 뒤에 스모크가 오래 남습니다.</p>
+    <div class="hl" style="left:543.8px;top:795px;width:384px"></div>
+    <div class="hl" style="left:543.8px;top:842px;width:384px"></div>
+    <div class="hl" style="left:543.8px;top:884px;width:384px"></div>
+    <span class="t sans w6 smoke" style="left:543.8px;top:815.5px;font-size:11px;letter-spacing:.12em">NOSE</span>
+    <span class="t serif r" style="right:992.2px;top:808.1px;font-size:22px;letter-spacing:.01em">Dried fig, toffee</span>
+    <span class="t sans w6 smoke" style="left:543.8px;top:858.5px;font-size:11px;letter-spacing:.12em">PRICE</span>
+    <span class="t sans w5 r" style="right:992.2px;top:854.7px;font-size:15px">₩ 248,000</span>
+    <button class="btn" data-soon="Harrow Oak 18 상세" style="left:536.9px;top:935.8px;width:256px;height:56px;font-size:13px">VIEW DETAILS&nbsp;&nbsp;→</button>
+
+    <!-- 12 -->
+    <img class="photo" src="img/col-12.jpg" alt="캐러멜색 배경 위 Harrow Oak 12 보틀" style="left:976px;top:352px;width:400px;height:520px">
+    <span class="t serif" style="left:972px;top:888.4px;font-size:64px;letter-spacing:-.01em">12</span>
+    <span class="t serif" style="left:1064px;top:898.1px;font-size:24px;letter-spacing:.01em">Harrow Oak 12</span>
+    <div class="dot" style="left:1064px;top:932px;width:8px;height:8px;background:var(--caramel)"></div>
+    <span class="t sans w6 smoke" style="left:1082px;top:929.3px;font-size:11px;letter-spacing:.12em">BOURBON CASK · 43%</span>
+    <div class="hl" style="left:976px;top:968px;width:400px"></div>
+    <span class="t sans w6 smoke" style="left:976px;top:981.3px;font-size:11px;letter-spacing:.12em">700ML</span>
+    <span class="t sans w5 r" style="right:544px;top:977.7px;font-size:15px">₩ 98,000</span>
+
+    <!-- 25 -->
+    <img class="photo" src="img/col-25.jpg" alt="짙은 오크색 배경 위 Harrow Oak 25 보틀" style="left:1408px;top:352px;width:392px;height:520px">
+    <span class="t serif" style="left:1404px;top:888.4px;font-size:64px;letter-spacing:-.01em">25</span>
+    <span class="t serif" style="left:1496px;top:898.1px;font-size:24px;letter-spacing:.01em">Harrow Oak 25</span>
+    <div class="dot" style="left:1495.5px;top:931.5px;width:9px;height:9px;background:var(--oak);box-shadow:inset 0 0 0 1px var(--smoke)"></div>
+    <span class="t sans w6 smoke" style="left:1514px;top:929.3px;font-size:11px;letter-spacing:.12em">PEATED OLD OAK · 48%</span>
+    <div class="hl" style="left:1408px;top:968px;width:400px"></div>
+    <span class="t sans w6 smoke" style="left:1408px;top:981.3px;font-size:11px;letter-spacing:.12em">700ML</span>
+    <span class="t sans w5 r" style="right:112px;top:977.7px;font-size:15px">₩ 690,000</span>
+
+    <p class="t sans w4 o60" style="left:120px;top:1040.6px;font-size:11px">지나친 음주는 건강에 해롭습니다</p>
+    <span class="t sans w6 smoke o60 r" style="right:120px;top:1040.9px;font-size:11px;letter-spacing:.12em">02 / 03</span>
+  </main>
+
+  <!-- 스토리 -->
+  <main class="view v-story" aria-label="스토리">
+    <p class="t sans w6 gold" style="left:120.6px;top:164px;font-size:13px;letter-spacing:.02em">만드는 과정</p>
+    <h1 class="t serif" style="left:117.3px;top:207px;font-size:96px;letter-spacing:-.01em">From field to cask.</h1>
+    <p class="t sans w4 o86" style="left:1260px;top:237.5px;font-size:16px;--lh:28px;letter-spacing:-.01em">보리를 심는 일부터 오크통을 고르는 일까지 증류소에서 직접 합니다.<br>한 병이 나오기까지 거치는 네 곳입니다.</p>
+    <div class="hl" style="left:120px;top:336px;width:1680px"></div>
+
+    <div class="dot" style="left:120px;top:332px;width:9px;height:9px;background:var(--gold)"></div>
+    <span class="t sans w6 gold" style="left:120px;top:368px;font-size:13px;letter-spacing:.12em">01 — FIELD</span>
+    <img class="photo" src="img/story-field.jpg" alt="노을 진 보리밭" style="left:120px;top:408px;width:392px;height:440px">
+    <h2 class="t kserif" style="left:118.8px;top:870.3px;font-size:36px;letter-spacing:-.02em">보리밭</h2>
+    <p class="t sans w4 o72" style="left:120px;top:927.5px;font-size:14px;--lh:24px;letter-spacing:-.01em">봄마다 써레로 흙을 고르고 두줄보리를 심습니다.<br>8월에 거둔 보리는 증류소 옆 몰팅실로 바로 갑니다.</p>
+
+    <div class="dot" style="left:544.6px;top:332px;width:9px;height:9px;background:var(--gold)"></div>
+    <span class="t sans w6 gold" style="left:544px;top:368px;font-size:13px;letter-spacing:.12em">02 — OAK</span>
+    <img class="photo" src="img/story-oak.jpg" alt="쪼개어 쌓아 둔 오크 원목" style="left:544px;top:408px;width:400px;height:440px">
+    <h2 class="t kserif" style="left:544px;top:870.3px;font-size:36px;letter-spacing:-.02em">오크</h2>
+    <p class="t sans w4 o72" style="left:544px;top:927.5px;font-size:14px;--lh:24px;letter-spacing:-.01em">백 년 넘게 자란 오크를 쪼개 두 해 동안 바깥에서 말립니다.<br>덜 마른 나무는 술에 떫은맛을 남기기 때문입니다.</p>
+
+    <div class="dot" style="left:975px;top:332px;width:9px;height:9px;background:var(--gold)"></div>
+    <span class="t sans w6 gold" style="left:975px;top:368px;font-size:13px;letter-spacing:.12em">03 — CASK</span>
+    <img class="photo" src="img/story-cask.jpg" alt="숙성고에 쌓인 오크통" style="left:976px;top:408px;width:400px;height:440px">
+    <h2 class="t kserif" style="left:976px;top:870.3px;font-size:36px;letter-spacing:-.02em">숙성고</h2>
+    <p class="t sans w4 o72" style="left:976px;top:927.5px;font-size:14px;--lh:24px;letter-spacing:-.01em">증류한 원액을 셰리 오크통에 담아 바닷가 숙성고에 18년 둡니다.<br>해마다 2%쯤 증발하고, 그만큼 색이 짙어집니다.</p>
+
+    <div class="dot" style="left:1408.6px;top:332px;width:9px;height:9px;background:var(--gold)"></div>
+    <span class="t sans w6 gold" style="left:1408px;top:368px;font-size:13px;letter-spacing:.12em">04 — GLASS</span>
+    <img class="photo" src="img/story-glass.jpg" alt="얼음 위에 따른 위스키 한 잔" style="left:1408px;top:408px;width:392px;height:440px">
+    <h2 class="t kserif" style="left:1408px;top:870.3px;font-size:36px;letter-spacing:-.02em">잔</h2>
+    <p class="t sans w4 o72" style="left:1408px;top:927.5px;font-size:14px;--lh:24px;letter-spacing:-.01em">큰 얼음 하나 위에 따르고 1분쯤 두세요.<br>단맛이 먼저, 스모크가 나중에 올라옵니다.</p>
+
+    <p class="t sans w4 o60" style="left:120px;top:1041.3px;font-size:11px">지나친 음주는 건강에 해롭습니다</p>
+    <span class="t sans w6 smoke o60 r" style="right:120px;top:1041.3px;font-size:11px;letter-spacing:.12em">03 / 03</span>
+  </main>
+</div>
+
+<!-- ===================== APP (360 × 800) ===================== -->
+<div id="app">
+  <!-- 표지 -->
+  <main class="a-view v-home" aria-label="표지">
+    <img class="photo" src="img/cover-app.jpg" alt="얼음 사이에 기울어진 HARROW OAK 18년 보틀" style="left:0;top:0;width:360px;height:420px">
+    <div class="box" style="left:0;top:0;width:360px;height:420px;background:linear-gradient(rgba(11,17,23,.7), rgba(11,17,23,0) 23%, rgba(11,17,23,0) 71%, #0B1117)"></div>
+    <div class="a-head"></div>
+    <p class="t sans w6 gold" style="left:24px;top:405.8px;font-size:11px;letter-spacing:.02em">싱글 몰트 위스키 · 18년</p>
+    <h1 class="t serif" style="left:22px;top:426.7px;font-size:56px;letter-spacing:-.01em">Cut from ice.</h1>
+    <div class="box" style="left:24px;top:496.4px;width:32px;height:2px;background:var(--gold)"></div>
+    <p class="t sans w4 o86" style="left:24px;top:526.7px;font-size:14px;--lh:23px;letter-spacing:-.01em">보리밭에서 시작해 셰리 오크통에서 18년.<br>얼음 위에서 천천히 열리는 단맛과 스모크.</p>
+    <div class="hl" style="left:24px;top:592px;width:312px"></div>
+    <div class="hl" style="left:24px;top:647px;width:312px"></div>
+    <div class="vl" style="left:128px;top:593px;height:54px"></div>
+    <div class="vl" style="left:232px;top:593px;height:54px"></div>
+    <span class="t sans w6 smoke c" style="left:24px;width:104px;top:601.9px;font-size:10px;letter-spacing:.12em">AGE</span>
+    <span class="t sans w6 smoke c" style="left:128px;width:104px;top:601.9px;font-size:10px;letter-spacing:.12em">CASK</span>
+    <span class="t sans w6 smoke c" style="left:232px;width:104px;top:601.9px;font-size:10px;letter-spacing:.12em">ABV</span>
+    <span class="t serif c" style="left:24px;width:104px;top:617.2px;font-size:20px;letter-spacing:.01em">18 Years</span>
+    <span class="t serif c" style="left:128px;width:104px;top:617.2px;font-size:20px;letter-spacing:.01em">Sherry Oak</span>
+    <span class="t serif c" style="left:232px;width:104px;top:617.2px;font-size:20px;letter-spacing:.01em">46%</span>
+    <a class="btn" href="#whisky" style="left:24px;top:668px;width:312px;height:48px;font-size:12px">EXPLORE WHISKY&nbsp;&nbsp;→</a>
+    <p class="t sans w4 o60" style="left:24px;top:724.9px;font-size:10px">지나친 음주는 건강에 해롭습니다</p>
+    <a class="t sans w6 r" href="#story" style="right:24px;top:724.9px;font-size:10px;letter-spacing:.12em">OUR STORY →</a>
+  </main>
+
+  <!-- 컬렉션 (밀어서 넘기기) -->
+  <main class="a-view v-whisky" aria-label="컬렉션">
+    <div class="a-head"></div>
+    <p class="t sans w6 gold" style="left:24px;top:97.3px;font-size:11px;letter-spacing:.02em">컬렉션 · 3종</p>
+    <h1 class="t serif" style="left:22.9px;top:126px;font-size:32px">Three ages of oak.</h1>
+    <div class="a-slider" id="slider" aria-label="보틀 넘겨 보기 — 좌우로 밀어 주세요" tabindex="0">
+      <img src="img/col-18-sq.jpg" alt="Harrow Oak 18 보틀">
+      <img src="img/col-12-sq.jpg" alt="Harrow Oak 12 보틀">
+      <img src="img/col-25-sq.jpg" alt="Harrow Oak 25 보틀">
+    </div>
+    <div class="hl" style="left:24px;top:548px;width:248px"></div>
+    <div class="a-bar" id="bar"></div>
+    <span class="t sans w6 r" id="count" style="right:24px;top:541.9px;font-size:10px;letter-spacing:.12em">01 / 03</span>
+    <span class="t serif" id="b-n" style="left:22px;top:568.3px;font-size:44px">18</span>
+    <span class="t serif" id="b-name" style="left:106px;top:571.2px;font-size:20px;letter-spacing:.01em">Harrow Oak 18</span>
+    <div class="dot" id="b-dot" style="left:106px;top:600px;width:6px;height:6px;background:var(--sherry)"></div>
+    <span class="t sans w6 smoke" id="b-cask" style="left:118px;top:596.9px;font-size:10px;letter-spacing:.12em">SHERRY OAK · 46%</span>
+    <div class="hl" style="left:24px;top:624px;width:312px"></div>
+    <span class="t sans w6 smoke" style="left:24px;top:634.9px;font-size:10px;letter-spacing:.12em">700ML</span>
+    <span class="t sans w5 r" id="b-price" style="right:24px;top:632px;font-size:13px">₩ 248,000</span>
+    <button class="btn" id="b-detail" data-soon="Harrow Oak 18 상세" style="left:24px;top:664px;width:312px;height:48px;font-size:12px">VIEW DETAILS&nbsp;&nbsp;→</button>
+    <p class="t sans w4 o60" style="left:24px;top:724.9px;font-size:10px">지나친 음주는 건강에 해롭습니다</p>
+  </main>
+
+  <!-- 스토리 -->
+  <main class="a-view v-story" aria-label="스토리">
+    <img class="photo" src="img/story-hero-app.jpg" alt="노을 진 보리밭" style="left:0;top:0;width:360px;height:300px">
+    <div class="box" style="left:0;top:0;width:360px;height:300px;background:linear-gradient(rgba(11,17,23,.7), rgba(11,17,23,0) 32%, rgba(11,17,23,0) 67%, #0B1117)"></div>
+    <div class="a-head"></div>
+    <p class="t sans w6 gold" style="left:25.4px;top:310.2px;font-size:11px;letter-spacing:.02em">만드는 과정</p>
+    <h1 class="t serif" style="left:23.4px;top:330.4px;font-size:40px;--lh:44px">From field<br>to cask.</h1>
+    <p class="t sans w4 o86" style="left:24px;top:434.2px;font-size:14px;--lh:23px;letter-spacing:-.01em">보리를 심는 일부터 오크통을 고르는 일까지,<br>증류소에서 직접 합니다.</p>
+    <div class="hl" style="left:24px;top:500px;width:312px"></div>
+    <div class="hl" style="left:24px;top:552px;width:312px"></div>
+    <div class="hl" style="left:24px;top:604px;width:312px"></div>
+    <div class="hl" style="left:24px;top:656px;width:312px"></div>
+    <div class="hl" style="left:24px;top:708px;width:312px"></div>
+
+    <span class="t serif gold" style="left:22.6px;top:510.9px;font-size:26px;letter-spacing:.01em">01</span>
+    <h2 class="t kserif" style="left:106px;top:508.7px;font-size:18px;letter-spacing:-.01em">보리밭</h2>
+    <span class="t sans w4" style="left:106px;top:530.5px;font-size:11px">써레로 고른 밭의 두줄보리</span>
+    <img class="photo" src="img/story-field-th.jpg" alt="" style="left:270px;top:506px;width:66px;height:40px">
+
+    <span class="t serif gold" style="left:23.3px;top:562.2px;font-size:26px;letter-spacing:.01em">02</span>
+    <h2 class="t kserif" style="left:106px;top:560.7px;font-size:18px;letter-spacing:-.01em">오크</h2>
+    <span class="t sans w4" style="left:106px;top:582.5px;font-size:11px">두 해 동안 바람에 말린 오크</span>
+    <img class="photo" src="img/story-oak-th.jpg" alt="" style="left:270px;top:558px;width:66px;height:40px">
+
+    <span class="t serif gold" style="left:23px;top:614.9px;font-size:26px;letter-spacing:.01em">03</span>
+    <h2 class="t kserif" style="left:106px;top:612.7px;font-size:18px;letter-spacing:-.01em">숙성고</h2>
+    <span class="t sans w4" style="left:106px;top:634.5px;font-size:11px">셰리 오크통에서 보낸 18년</span>
+    <img class="photo" src="img/story-cask-th.jpg" alt="" style="left:270px;top:610px;width:66px;height:40px">
+
+    <span class="t serif gold" style="left:22.7px;top:666.9px;font-size:26px;letter-spacing:.01em">04</span>
+    <h2 class="t kserif" style="left:106px;top:664.7px;font-size:18px;letter-spacing:-.01em">잔</h2>
+    <span class="t sans w4" style="left:106px;top:686.5px;font-size:11px">큰 얼음 하나에 따라 1분</span>
+    <img class="photo" src="img/story-glass-th.jpg" alt="" style="left:270px;top:662px;width:66px;height:40px">
+
+    <p class="t sans w4 o60" style="left:24px;top:724.9px;font-size:10px">지나친 음주는 건강에 해롭습니다</p>
+  </main>
+
+  <!-- 앱 헤더 원본: 세 화면에 복사해 넣는다 (app.js) -->
+  <template id="a-head">
+    <a href="#home" aria-label="HARROW OAK 홈">
+      <svg class="box" style="left:24px;top:41.85px;width:14px;height:21.74px;fill:var(--gold)"><use href="#acorn"/></svg>
+      <span class="t serif w6" style="left:49px;top:45px;font-size:18px;letter-spacing:.18em">HARROW OAK</span>
+    </a>
+    <button class="burger" data-soon="메뉴" aria-label="메뉴"><i style="top:8px"></i><i style="top:14.5px"></i><i style="top:20.5px"></i></button>
+  </template>
+
+  <nav class="a-tabs" aria-label="하단 메뉴">
+    <a class="a-tab" data-nav="home" href="#home"><svg viewBox="33 752.4 24 24"><path d="M38,763.5L45,757.5L52,763.5V771.5H38Z"/></svg><span>HOME</span></a>
+    <a class="a-tab" data-nav="whisky" href="#whisky"><svg viewBox="123 752.5 24 24"><path d="M131,756.5H139L138,765.5C138,767.16 136.66,768.5 135,768.5C133.34,768.5 132,767.16 132,765.5Z"/><path d="M135,768.5V772.5M132,772.5H138"/></svg><span>WHISKY</span></a>
+    <a class="a-tab" data-nav="story" href="#story"><svg viewBox="213 752.65 24 24"><path d="M217,758.5H223C224.1,758.5 225,759.4 225,760.5V771.5C225,770.4 224.1,769.5 223,769.5H217Z"/><path d="M233,758.5H227C225.9,758.5 225,759.4 225,760.5V771.5C225,770.4 225.9,769.5 227,769.5H233Z"/></svg><span>STORY</span></a>
+    <button class="a-tab" data-soon="MY"><svg viewBox="303 753 24 24"><circle cx="315" cy="761.5" r="3.5"/><path d="M308,772.5C309,768.5 312,767 315,767C318,767 321,768.5 322,772.5"/></svg><span>MY</span></button>
+  </nav>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="app.js"></script>
 </body>
 </html>

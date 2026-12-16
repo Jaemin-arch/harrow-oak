@@ -1,0 +1,91 @@
+/* HARROW OAK — 일러스트 대지(웹 1920×1080, 앱 360×800) 좌표를 그대로 옮긴 레이아웃.
+   화면 폭에 맞춰 app.js가 zoom으로 통째로 확대·축소한다. */
+:root {
+  --night: #0B1117; --cream: #F2EADB; --gold: #D8B26A; --smoke: #A79E92;
+  --sherry: #7A2632; --caramel: #9C5E2B; --oak: #5B3A24;
+  --line: rgba(242, 234, 219, .22);
+}
+html, body { margin: 0; background: var(--night); color: var(--cream); }
+body { overflow-x: hidden; -webkit-font-smoothing: antialiased; }
+a, button { color: inherit; text-decoration: none; font: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
+:focus-visible { outline: 2px solid var(--gold); outline-offset: 4px; }
+img { display: block; }
+
+/* 웹·앱 전환 (app.js의 기준과 같은 768px) */
+#app { display: none; }
+@media (max-width: 767px) { #web { display: none; } #app { display: block; } }
+
+#web { position: relative; width: 1920px; }
+#app { position: relative; width: 360px; }
+.view, .a-view { display: none; position: relative; overflow: hidden; }
+.view { height: 1080px; }
+.a-view { height: 800px; }
+[data-view="home"] .v-home, [data-view="whisky"] .v-whisky, [data-view="story"] .v-story { display: block; }
+
+/* 글자: 일러스트 글상자 위쪽(y)에 맞춰 놓는다. --r은 글꼴별 글상자 높이/크기 비율 */
+.t { position: absolute; margin: 0; white-space: nowrap; color: var(--cream);
+     line-height: var(--lh, calc(var(--r) * 1em));
+     margin-top: calc((var(--r) * 1em - var(--lh, calc(var(--r) * 1em))) / 2 + var(--k) * 1em); }
+.sans   { font-family: "Pretendard", "Pretendard Variable", sans-serif; --r: 1.254; --k: 0; }
+.serif  { font-family: "Cormorant Garamond", serif; font-weight: 500; font-variant-numeric: lining-nums; --r: 1.095; --k: 0; }
+.kserif { font-family: "Noto Serif KR", serif; font-weight: 600; --r: 1.928; --k: -.555; }
+.w4 { font-weight: 400; } .w5 { font-weight: 500; } .w6 { font-weight: 600; }
+.gold { color: var(--gold); } .smoke { color: var(--smoke); } .dark { color: var(--night); }
+.r { text-align: right; } .c { text-align: center; }
+.o86 { opacity: .86; } .o72 { opacity: .72; } .o60 { opacity: .6; }
+
+.box  { position: absolute; }
+.hl   { position: absolute; height: 1px; background: var(--line); }
+.vl   { position: absolute; width: 1px; background: var(--line); }
+.dot  { position: absolute; border-radius: 50%; }
+.photo { position: absolute; object-fit: cover; }
+
+/* 버튼 */
+.btn { position: absolute; display: flex; align-items: center; justify-content: center;
+       background: var(--gold); color: var(--night); font-family: "Pretendard", sans-serif; font-weight: 600;
+       letter-spacing: .12em; transition: background-color .2s; }
+.shop { position: absolute; left: 1711.5px; top: 35.5px; width: 89px; height: 40px; box-sizing: border-box;
+        border: 1px solid var(--gold); color: var(--gold); display: flex; align-items: center; justify-content: center;
+        font-family: "Pretendard", sans-serif; font-weight: 600; font-size: 12px; letter-spacing: .1em; transition: background-color .2s, color .2s; }
+
+/* 웹 헤더 */
+.w-head { position: absolute; inset: 0 0 auto 0; height: 100px; z-index: 5; }
+.nav { transition: color .2s; }
+.nav[aria-current="page"] { color: var(--gold); }
+.underline-link::after { content: ""; position: absolute; left: -5px; right: -6px; top: 21px; height: 1px; background: var(--line); transition: background-color .2s; }
+
+/* 앱 */
+.a-tabs { position: fixed; left: 0; bottom: 0; width: 360px; height: 56px; background: var(--night); z-index: 5;
+          border-top: 1px solid var(--line); box-sizing: border-box; display: flex; }
+.a-tab { position: relative; flex: 1; height: 56px; color: var(--smoke); }
+.a-tab svg { position: absolute; left: 33px; top: 8px; width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 1.4; }
+.a-tab span { position: absolute; left: 0; right: 0; top: 34.5px; text-align: center; font-family: "Pretendard", sans-serif;
+              font-weight: 500; font-size: 10px; line-height: 12.5px; letter-spacing: .08em; }
+.a-tab[aria-current="page"] { color: var(--gold); }
+.burger { position: absolute; left: 308px; top: 40px; width: 34px; height: 30px; }
+.burger i { position: absolute; left: 6px; width: 22px; height: 1.5px; background: var(--cream); }
+
+.a-slider { position: absolute; left: 0; top: 168px; width: 360px; height: 360px; display: flex;
+            overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; overscroll-behavior-x: contain; }
+.a-slider::-webkit-scrollbar { display: none; }
+.a-slider img { flex: 0 0 360px; width: 360px; height: 360px; object-fit: cover; scroll-snap-align: start; }
+.a-bar { position: absolute; left: 24px; top: 547px; width: 82.7px; height: 3px; background: var(--gold); transition: transform .35s ease; }
+.a-row { position: absolute; left: 0; width: 360px; height: 52px; }
+
+/* 마우스가 있는 기기에서만 hover (휴대폰에서 눌린 색이 남지 않게) */
+@media (hover: hover) {
+  .btn:hover { background: #E4C384; }
+  .shop:hover { background: var(--gold); color: var(--night); }
+  .nav:hover, .underline-link:hover { color: var(--gold); }
+  .underline-link:hover::after { background: var(--gold); }
+  .a-tab:not([aria-current]):hover { color: var(--cream); }
+}
+
+/* 준비 중 안내 */
+.toast { position: fixed; left: 50%; bottom: 40px; transform: translate(-50%, 12px); opacity: 0; pointer-events: none; z-index: 20;
+         padding: 14px 22px; background: rgba(22, 17, 13, .96); border: 1px solid rgba(216, 178, 106, .45); color: var(--cream);
+         font-family: "Pretendard", sans-serif; font-size: 14px; letter-spacing: -.01em; white-space: nowrap;
+         transition: opacity .25s, transform .25s; }
+.toast.on { opacity: 1; transform: translate(-50%, 0); }
+@media (max-width: 767px) { .toast { bottom: calc(56px * var(--z, 1) + 16px); font-size: 13px; } }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } .a-slider { scroll-behavior: auto; } }
