@@ -9,12 +9,33 @@
   const t0 = performance.now();
   const pageReady = new Promise(r => document.readyState === 'complete' ? r() : addEventListener('load', r, { once: true }));
   const wait = ms => new Promise(r => setTimeout(r, ms));
-  // 사진·글꼴이 다 오면(최소 1.1초) 빠지기 시작, 6초가 넘으면 그냥 시작
-  const go = Promise.race([Promise.all([pageReady, document.fonts.ready, wait(1100)]), wait(6000)]);
+  // 연령 확인: 처음 방문 때만 묻고, '네'를 누르면 기억한다
+  const gate = el.querySelector('.gate');
+  const passed = new Promise(ok => {
+    let seen = null;
+    try { seen = localStorage.getItem('ho-age'); } catch (e) {}
+    if (seen === 'ok') { gate.remove(); return ok(); }
+    gate.hidden = false;
+    gate.querySelector('.gate-yes').focus();
+    gate.querySelector('.gate-yes').addEventListener('click', () => {
+      try { localStorage.setItem('ho-age', 'ok'); } catch (e) {}
+      el.classList.add('draining');
+      gate.classList.add('out');
+      setTimeout(() => { gate.remove(); ok(); }, 500);
+    });
+    gate.querySelector('.gate-no').addEventListener('click', () => {
+      gate.querySelector('.gate-msg').textContent = '만 19세 미만은 이용할 수 없습니다.';
+      gate.classList.add('denied');
+    });
+  });
+  // 연령 확인 뒤, 사진·글꼴이 다 오면(최소 1.1초) 빠지기 시작, 6초가 넘으면 그냥 시작
+  const go = Promise.all([passed, Promise.race([Promise.all([pageReady, document.fonts.ready, wait(1100)]), wait(6000)])]);
   let skip = false;
   const onSkip = () => { skip = true; };
-  el.addEventListener('pointerdown', onSkip);
-  addEventListener('keydown', onSkip, { once: true });
+  passed.then(() => { // 연령 확인 화면을 누르는 건 건너뛰기가 아니다
+    el.addEventListener('pointerdown', onSkip);
+    addEventListener('keydown', onSkip, { once: true });
+  });
 
   // '애니메이션 줄이기'를 켠 기기: 장면은 보여 주되 출렁임을 거의 없앤다
   const calm = matchMedia('(prefers-reduced-motion: reduce)').matches ? .25 : 1;

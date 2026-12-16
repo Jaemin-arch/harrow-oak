@@ -65,6 +65,7 @@ function show(i) {
   $('b-dot').style.background = b.dot;
   $('b-dot').style.boxShadow = b.ring ? 'inset 0 0 0 1px var(--smoke)' : 'none';
   $('b-detail').href = `#detail-${b.n}`;
+  $('a-col').dataset.tint = b.n;
   $('count').textContent = `0${i + 1} / 03`;
   $('bar').style.transform = `translateX(${i * 100}%)`;
 }
@@ -115,5 +116,15 @@ function detail(n) {
   const next = AGES[(AGES.indexOf(n) + 1) % 3];
   document.querySelectorAll('[data-d-next]').forEach(a => { a.href = `#detail-${next}`; a.textContent = `NEXT · ${next} →`; });
 }
+
+// 웹 컬렉션: 마우스가 올라간 보틀 칸(디자인 좌표 x)의 캐스크 색으로 배경을 물들인다
+const wCol = $('w-col');
+wCol.addEventListener('mousemove', e => {
+  const z = parseFloat(root.style.getPropertyValue('--z')) || 1;
+  const x = e.clientX / z, y = (e.clientY - wCol.getBoundingClientRect().top) / z;
+  const t = y < 330 || y > 1015 ? '' : x < 944 ? '18' : x < 1392 ? '12' : '25';
+  if (wCol.dataset.tint !== t) wCol.dataset.tint = t;
+});
+wCol.addEventListener('mouseleave', () => { wCol.dataset.tint = ''; });
 
 route();

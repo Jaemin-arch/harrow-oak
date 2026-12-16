@@ -67,7 +67,11 @@
   </main>
 
   <!-- 컬렉션 -->
-  <main class="view v-whisky" aria-label="컬렉션">
+  <main class="view v-whisky" aria-label="컬렉션" id="w-col">
+    <!-- 보틀에 마우스를 올리면 배경이 그 캐스크 색으로 물든다 (app.js) -->
+    <div class="tint" data-t="18" style="background:radial-gradient(circle 1500px at 330px 680px, rgba(122,38,50,.9), rgba(122,38,50,.18) 85%)"></div>
+    <div class="tint" data-t="12" style="background:radial-gradient(circle 1400px at 1176px 620px, rgba(156,94,43,.85), rgba(156,94,43,.15) 85%)"></div>
+    <div class="tint" data-t="25" style="background:radial-gradient(circle 1400px at 1604px 620px, rgba(110,70,44,.95), rgba(91,58,36,.2) 85%)"></div>
     <p class="t sans w6 gold" style="left:120px;top:151.6px;font-size:13px;letter-spacing:.02em">컬렉션 · 3종</p>
     <h1 class="t serif" style="left:117px;top:180.2px;font-size:96px;letter-spacing:-.01em">Three ages of oak.</h1>
     <p class="t sans w4 o86" style="left:1408px;top:207px;font-size:17px;--lh:30px;letter-spacing:-.01em">같은 밭의 보리, 서로 다른 오크통.<br>숙성 연수와 캐스크에 따라 세 가지 색과 맛으로 나뉩니다.<br>색이 깊어질수록 시간도 길어집니다.</p>
@@ -230,7 +234,11 @@
   </main>
 
   <!-- 컬렉션 (밀어서 넘기기) -->
-  <main class="a-view v-whisky" aria-label="컬렉션">
+  <main class="a-view v-whisky" aria-label="컬렉션" id="a-col">
+    <!-- 넘길 때마다 배경이 그 캐스크 색으로 바뀐다 (app.js) -->
+    <div class="tint" data-t="18" style="background:radial-gradient(circle 460px at 180px 350px, rgba(122,38,50,.75), rgba(122,38,50,0) 80%)"></div>
+    <div class="tint" data-t="12" style="background:radial-gradient(circle 460px at 180px 350px, rgba(156,94,43,.7), rgba(156,94,43,0) 80%)"></div>
+    <div class="tint" data-t="25" style="background:radial-gradient(circle 460px at 180px 350px, rgba(91,58,36,.85), rgba(91,58,36,0) 80%)"></div>
     <div class="a-head"></div>
     <p class="t sans w6 gold" style="left:24px;top:97.3px;font-size:11px;letter-spacing:.02em">컬렉션 · 3종</p>
     <h1 class="t serif" style="left:22.9px;top:126px;font-size:32px">Three ages of oak.</h1>
@@ -338,9 +346,22 @@
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <!-- 로딩: 누르면 건너뛴다 -->
-<div id="loader" aria-label="HARROW OAK 불러오는 중 — 누르면 건너뜁니다" role="img">
+<div id="loader">
   <canvas></canvas>
-  <div class="ld-mark">
+  <!-- 연령 확인: 처음 한 번만 (loader.js) -->
+  <div class="gate" role="dialog" aria-modal="true" aria-labelledby="gate-q" hidden>
+    <svg><use href="#acorn"/></svg>
+    <b>HARROW OAK</b>
+    <i></i>
+    <h2 id="gate-q">만 19세 이상이신가요?</h2>
+    <p class="gate-msg">HARROW OAK는 성인을 위한 위스키 브랜드입니다.</p>
+    <div class="gate-btns">
+      <button class="gate-yes" type="button">네, 19세 이상입니다</button>
+      <button class="gate-no" type="button">아니요</button>
+    </div>
+    <small>지나친 음주는 건강에 해롭습니다</small>
+  </div>
+  <div class="ld-mark" role="img" aria-label="HARROW OAK 불러오는 중 — 누르면 건너뜁니다">
     <svg><use href="#acorn"/></svg>
     <b>HARROW OAK</b>
     <small>SINGLE MALT WHISKY</small>
